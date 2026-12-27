@@ -1,5 +1,7 @@
 # Prose: phases to finish
 
+**Goal: the best and most optimized harness for working with a model you choose, local or your own API.** "Better than OpenCode or any other tool" is something the benchmarks have to show, task by task. So far there is no clear winner (see `bench/PROOF.md`).
+
 **Prose is the main app. It runs specialist agents, and each one masters a single kind of tool** (the author, 2026-12-26):
 
 | Agent | Works in | Status |

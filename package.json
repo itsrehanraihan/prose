@@ -1,6 +1,6 @@
 {
   "name": "prose",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Design and code agents that run on your own local model: Figma designs, small programs with tests, and websites",
   "type": "module",
@@ -22,7 +22,8 @@
     "bench:code": "node bench/code/run.ts",
     "bench:model": "node bench/model-check.ts",
     "bench:startup": "node bench/startup-tokens.ts",
-    "bench:report": "node bench/report.ts"
+    "bench:report": "node bench/report.ts",
+    "model": "node src/model-cli.ts"
   },
   "dependencies": {
     "ws": "^8.18.0"

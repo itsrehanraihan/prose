@@ -75,7 +75,23 @@ None of these differences is large enough to rule out chance. Cod was changed af
 | `npm run bench:startup` | Counts what each agent sends before it starts |
 | `npm run bench:report` | Writes `bench/PERFORMANCE.md` |
 
-Use another model with `PROSE_BASE_URL`, `PROSE_MODEL` and `PROSE_API_KEY`.
+## Your own model, and what it costs
+
+Prose runs on the local model by default. You can bring your own server or your own API key instead: open **Set up, Model** in the window, or use the command line. Providers in the list: the local model, LM Studio, Ollama, OpenAI, OpenRouter, or any other OpenAI compatible address. Only the local model is tested so far.
+
+| Command | What it does |
+|---|---|
+| `npm run model` | Shows the model in use and the usage of the last 24 hours |
+| `PROSE_API_KEY=... npm run model -- --provider openai --model NAME` | Saves a provider. The key goes in the same line, so it stays out of the history file of your shell |
+| `npm run model -- --provider custom --url https://host/v1 --model NAME` | Any other OpenAI compatible address |
+| `npm run model -- --list` | The models of the chosen provider |
+| `npm run model -- --log` | The last 30 calls |
+| `npm run model -- --reset` | Back to the local model |
+
+- The choice is saved in `.prose/model.json`, readable by you only. The key is sent to its own address and nowhere else, a remote address must use https, and the window never shows the key again.
+- With a cloud provider the words of your requests, and the pictures Prose sends, leave your Mac. The window says so. Local stays the default.
+- Every model call is counted: time, tokens, speed, failures. Only numbers and short error texts are kept in `.prose/logs`, never your words, the answers or a key. The log is hidden until you open it in the window, and you can turn it off or delete it there.
+- The PROSE_BASE_URL, PROSE_MODEL and PROSE_API_KEY variables still work as the starting point. What you save in the window or with `npm run model` comes first.
 
 Usual addresses, for `PROSE_BASE_URL`: LM Studio `http://localhost:1234/v1`, Ollama `http://localhost:11434/v1`. These are not tested with Prose yet. It was built and tested with one model, Qwen4 35B, on `http://127.0.0.1:8080/v1`.
 

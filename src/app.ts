@@ -16,7 +16,9 @@ import { answerFor } from './answer.ts';
 import { connections, foundText, type Found } from './apps.ts';
 import { clone, create, open, pick, place as homeOfProjects, put, read, type Project } from './projects.ts';
 import { install, nearby, nearbyFolder, remove, skills, turnOn } from './skills.ts';
-import { localModel } from './models/openai.ts';
+import { localModel, switchTo } from './models/openai.ts';
+import { PROVIDERS, checkModel, checked, forget, isLocal, publicChoice, saveChoice, savedChoice } from './models/provider.ts';
+import { clearLog, rows as usageRows, summary as usageSummary } from './models/usage.ts';
 
 const root = join(import.meta.dirname, '..');
 /** What was checked, in words for the person. */
@@ -37,6 +39,7 @@ type Options = { port?: number; data?: string; start?: (args: string[]) => Child
 const soon = <T>(p: Promise<T>, ms: number) => Promise.race([p, new Promise<never>((_, no) => setTimeout(() => no(new Error('late')), ms).unref())]);
 async function modelState(): Promise<'ready' | 'busy' | 'off'> {
   try {
+    if (!isLocal(localModel.baseUrl)) return (await checkModel(localModel, 2500)).ok ? 'ready' : 'off'; // someone else's server: no /metrics, and the key goes along
     const base = new URL(localModel.baseUrl), m = await fetch(new URL('/metrics', base), { signal: AbortSignal.timeout(2000) }).then((r) => (r.ok ? r.text() : '')).catch(() => '');
     const lanes = m.match(/^splash_state_active_lanes (\d+)/m)?.[1];
     if (lanes !== undefined) return lanes === '0' ? 'ready' : 'busy';
@@ -199,7 +202,19 @@ export async function startApp({ port = 3878, sitesPort = port ? 3876 : 0, data 
       if (req.method === 'POST' && (!own.map((h) => `http://${h}`).includes(req.headers.origin ?? '') || !String(req.headers['content-type']).startsWith('application/json'))) return send(403, { error: 'Only the Prose window' });
       if (req.method === 'GET' && path === '/') return send(200, readFileSync(join(root, 'app/index.html')), 'text/html; charset=utf-8');
       if (req.method === 'GET' && path === '/api/agents') return send(200, { model: localModel.model, agents: team(conf) });
-      if (req.method === 'GET' && path === '/api/status') return send(200, busy() ? { model: 'working', figma: 'working' } : await status());
+      if (req.method === 'GET' && path === '/api/model') return send(200, { providers: PROVIDERS, current: publicChoice(localModel), saved: !!savedChoice() });
+      if (req.method === 'POST' && path === '/api/model') { // the person's own server or API key; the key is never sent back
+        const b = await body(req); if (busy()) return send(409, { error: 'Wait until the job is done, then change the model' });
+        if (b.do === 'reset') { forget(); switchTo({ baseUrl: 'http://127.0.0.1:8080/v1', model: process.env.PROSE_MODEL ?? 'claude-qwen4-local' }); return send(200, { current: publicChoice(localModel), saved: false }); }
+        let c; try { c = checked(b, savedChoice()); } catch (e: any) { return send(400, { error: e.message }); }
+        const r = await checkModel(c); if (!r.ok) return send(400, { error: r.message });
+        if (b.do === 'list') return send(200, { models: r.models });
+        if (r.models.length && !r.models.includes(c.model)) return send(400, { error: `This provider has no model called "${c.model}". Press "Find models" to see its names` });
+        saveChoice(c); switchTo(c); return send(200, { current: publicChoice(localModel), saved: true, models: r.models });
+      }
+      if (req.method === 'GET' && path === '/api/usage') { const all = usageRows(), day = Date.now() - 86_400_000, log = new URL(req.url!, 'http://x').searchParams.get('log') === '1'; return send(200, { day: usageSummary(all, day), all: usageSummary(all), logging: publicChoice(localModel).logging, ...(log ? { log: all.slice(-100).reverse() } : {}) }); }
+      if (req.method === 'POST' && path === '/api/usage') { const b = await body(req); if (b.do === 'clear') { clearLog(); return send(200, { day: [], all: [] }); } if (b.do === 'logging') { const c = savedChoice() ?? { provider: 'local', baseUrl: localModel.baseUrl, model: localModel.model }; saveChoice({ ...c, logging: !!b.on }); localModel.logging = !!b.on; return send(200, { logging: !!b.on }); } return send(400, { error: 'Unknown' }); }
+      if (req.method === 'GET' && path === '/api/status') { const where = isLocal(localModel.baseUrl) ? '' : (PROVIDERS.find((x) => x.id === localModel.provider)?.name ?? 'Another provider'); return send(200, { ...(busy() ? { model: 'working', figma: 'working' } : await status()), where }); }
       if (req.method === 'GET' && path === '/api/sessions') return send(200, all().map((x) => ({ id: x.id, title: x.title, versions: x.turns.length, working: busy() && live!.session.id === x.id, waiting: x.turns.some(waits), ...card(x) })));
       if (req.method === 'GET' && path === '/api/session') { const x = load(new URL(req.url!, 'http://x').searchParams.get('id')); return x ? send(200, { ...x, busy: busy(), turns: x.turns.map((t) => ({ ...t, show: seen(x, t) })) }) : send(404, { error: 'This session is gone' }); }
       const pic = path.match(/^\/work\/(pages|runs|sites)\/([\dT-]+)\/([a-z-]+\.png)$/);
