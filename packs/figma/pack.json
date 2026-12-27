@@ -1,0 +1,8 @@
+{
+  "name": "figma",
+  "tools": ["build", "read", "screenshot", "undo"],
+  "readBack": "plugin/code.js",
+  "checks": "checks.ts",
+  "knowledge": ["layout.ts"],
+  "bench": "../../bench/tasks.json"
+}

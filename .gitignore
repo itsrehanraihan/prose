@@ -1,0 +1,7 @@
+node_modules/
+.prose/
+packs/figma/plugin/dist/
+bench/results/
+.DS_Store
+# an early prototype with stock photos, kept on this computer only
+app/mockup/

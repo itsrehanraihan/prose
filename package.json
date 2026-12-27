@@ -1,0 +1,31 @@
+{
+  "name": "prose",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Design and code agents that run on your own local model: Figma designs, small programs with tests, and websites",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/cli.ts",
+    "app": "node src/app.ts",
+    "page": "node src/page-cli.ts",
+    "photos": "node src/photos-cli.ts",
+    "test": "node --test 'test/*.test.ts'",
+    "plugin": "node packs/figma/plugin/build.ts",
+    "bridge": "node packs/figma/plugin/build.ts && node packs/figma/bridge.ts",
+    "plugin:check": "node bench/plugin-check.ts",
+    "code": "node src/code-cli.ts",
+    "site": "node src/site-cli.ts",
+    "bench": "node bench/run.ts",
+    "bench:code": "node bench/code/run.ts",
+    "bench:model": "node bench/model-check.ts",
+    "bench:startup": "node bench/startup-tokens.ts",
+    "bench:report": "node bench/report.ts"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  body { margin: 0; padding: 16px; font: 13px/1.45 Inter, system-ui, sans-serif; color: var(--figma-color-text); background: var(--figma-color-bg); }
+  p { margin: 0; } #status { font-weight: 600; } #detail { color: var(--figma-color-text-secondary); margin-top: 4px; }
+</style>
+<p id="status" role="status">Connecting…</p>
+<p id="detail">Start the bridge with npm run bridge.</p>
+<script>
+  const TOKEN = '__TOKEN__', URL_ = 'ws://localhost:3877';
+  const status = document.getElementById('status'), detail = document.getElementById('detail');
+  let socket;
+  function connect() {
+    socket = new WebSocket(URL_);
+    socket.onopen = () => socket.send(JSON.stringify({ hello: 'plugin', token: TOKEN }));
+    socket.onmessage = (e) => {
+      const msg = JSON.parse(e.data);
+      if (msg.welcome) { status.textContent = 'Ready'; detail.textContent = 'Prose can add designs to this page.'; return; }
+      status.textContent = 'Working…';
+      parent.postMessage({ pluginMessage: msg }, '*');
+    };
+    socket.onclose = (e) => {
+      status.textContent = e.code === 4001 ? 'Not allowed' : e.code === 4002 ? 'Replaced' : 'Not connected';
+      detail.textContent = e.code === 4001 ? 'Run npm run plugin, then reopen this plugin.' : e.code === 4002 ? 'Prose is open in another window.' : 'Start the bridge with npm run bridge.';
+      if (e.code !== 4001 && e.code !== 4002) setTimeout(connect, 2000);
+    };
+  }
+  onmessage = (e) => {
+    const msg = e.data.pluginMessage;
+    if (!msg) return;
+    status.textContent = 'Ready';
+    if (socket.readyState === 1) socket.send(JSON.stringify(msg));
+  };
+  connect();
+</script>

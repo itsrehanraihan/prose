@@ -1,0 +1,288 @@
+{
+ "about": "Designs anything in Figma: posters, logos, slides, menus, app screens, websites. Checks the result and fixes what fails.",
+ "rules": "",
+ "questions": true,
+ "rounds": 4,
+ "checksOff": [],
+ "modes": [
+  {
+   "id": "design",
+   "name": "Design",
+   "job": "design",
+   "hint": "Anything: a poster, a logo, slides, a menu, an app screen, a website section",
+   "examples": [
+    "A2 poster for a jazz night in a small cellar bar",
+    "Logo for a bicycle repair shop called Spoke",
+    "Five slides that explain solar panels to home owners",
+    "Dinner menu for a seafood restaurant, A4",
+    "Dashboard for a plant nursery with stock and orders",
+    "Pricing section with three plans for a bookkeeping app"
+   ]
+  },
+  {
+   "id": "page",
+   "name": "Whole website page",
+   "job": "page",
+   "hint": "Home page for a six-table seafood restaurant in Whitby. Dinner from Wednesday to Sunday",
+   "examples": [
+    "Home page for a two-person architecture office in Porto",
+    "Home page for a yoga studio with classes every morning",
+    "Home page for a small shop that repairs bicycles"
+   ]
+  },
+  {
+   "id": "ask",
+   "name": "Ask",
+   "job": "ask",
+   "hint": "How large should a headline be on a phone?",
+   "examples": [
+    "What should a dentist show first on the home page?",
+    "When is a dark ground a good idea?",
+    "How do I make a long price list easy to read?"
+   ]
+  }
+ ],
+ "sizes": [
+  {
+   "name": "Poster",
+   "words": "poster",
+   "w": 1191,
+   "h": 1684,
+   "use": "print"
+  },
+  {
+   "name": "Flyer",
+   "words": "flyer, leaflet, handout",
+   "w": 420,
+   "h": 595,
+   "use": "print"
+  },
+  {
+   "name": "Menu",
+   "words": "printed menu, dinner menu, food menu, drinks menu, lunch menu, breakfast menu, menu card, wine list, menu for a, menu for my, menu for the",
+   "w": 595,
+   "h": 842,
+   "use": "print"
+  },
+  {
+   "name": "Document",
+   "words": "letterhead, invoice, one pager, resume, brochure page, worksheet, planner page",
+   "w": 595,
+   "h": 842,
+   "use": "print"
+  },
+  {
+   "name": "Certificate",
+   "words": "certificate, diploma",
+   "w": 842,
+   "h": 595,
+   "use": "print"
+  },
+  {
+   "name": "Business card",
+   "words": "business card, visiting card, calling card",
+   "w": 252,
+   "h": 144,
+   "use": "print"
+  },
+  {
+   "name": "Invitation",
+   "words": "invitation, invite, wedding card, greeting card, postcard",
+   "w": 360,
+   "h": 504,
+   "use": "print"
+  },
+  {
+   "name": "Ticket",
+   "words": "ticket, voucher, coupon, gift card",
+   "w": 576,
+   "h": 216,
+   "use": "print"
+  },
+  {
+   "name": "Label",
+   "words": "label for, product label, packaging, sticker, hang tag",
+   "w": 400,
+   "h": 500,
+   "use": "print"
+  },
+  {
+   "name": "Book cover",
+   "words": "book cover, magazine cover, ebook cover",
+   "w": 432,
+   "h": 648,
+   "use": "print"
+  },
+  {
+   "name": "Album cover",
+   "words": "album cover, podcast cover, record sleeve, playlist cover",
+   "w": 1400,
+   "h": 1400,
+   "use": "display"
+  },
+  {
+   "name": "Social post",
+   "words": "social post, instagram post, facebook post, linkedin post, quote post, social media post",
+   "w": 1080,
+   "h": 1350,
+   "use": "display"
+  },
+  {
+   "name": "Story",
+   "words": "instagram story, story for instagram, reel cover, tiktok cover",
+   "w": 1080,
+   "h": 1920,
+   "use": "display"
+  },
+  {
+   "name": "Carousel",
+   "words": "carousel, instagram carousel, linkedin carousel",
+   "w": 1080,
+   "h": 1350,
+   "use": "display",
+   "frames": 5
+  },
+  {
+   "name": "Thumbnail",
+   "words": "thumbnail, youtube thumbnail",
+   "w": 1280,
+   "h": 720,
+   "use": "display"
+  },
+  {
+   "name": "Banner",
+   "words": "banner, linkedin banner, youtube banner, profile header",
+   "w": 1584,
+   "h": 396,
+   "use": "display"
+  },
+  {
+   "name": "Small ad",
+   "words": "display ad, web ad, banner ad",
+   "w": 300,
+   "h": 250,
+   "use": "display"
+  },
+  {
+   "name": "Slides",
+   "words": "slide, slide deck, pitch deck, deck, presentation, keynote",
+   "w": 1920,
+   "h": 1080,
+   "use": "display",
+   "frames": 5
+  },
+  {
+   "name": "Infographic",
+   "words": "infographic",
+   "w": 1080,
+   "h": 0,
+   "use": "display"
+  },
+  {
+   "name": "Chart",
+   "words": "chart, graph, diagram, timeline",
+   "w": 1200,
+   "h": 800,
+   "use": "display"
+  },
+  {
+   "name": "Moodboard",
+   "words": "moodboard, mood board, brand board",
+   "w": 1600,
+   "h": 1200,
+   "use": "display"
+  },
+  {
+   "name": "Sign",
+   "words": "sign for, shop sign, signage, billboard",
+   "w": 1800,
+   "h": 900,
+   "use": "display"
+  },
+  {
+   "name": "Logo",
+   "words": "logo, logotype, wordmark, monogram, emblem",
+   "w": 1000,
+   "h": 1000,
+   "use": "mark"
+  },
+  {
+   "name": "App icon",
+   "words": "app icon, mobile app icon, phone app icon, favicon",
+   "w": 1024,
+   "h": 1024,
+   "use": "mark"
+  },
+  {
+   "name": "Icon set",
+   "words": "icon set, set of icons, icons for",
+   "w": 1200,
+   "h": 800,
+   "use": "mark"
+  },
+  {
+   "name": "Illustration",
+   "words": "illustration, drawing of, pattern",
+   "w": 1600,
+   "h": 1200,
+   "use": "mark"
+  },
+  {
+   "name": "Dashboard",
+   "words": "dashboard, admin panel, analytics screen",
+   "w": 1440,
+   "h": 1024,
+   "use": "screen"
+  },
+  {
+   "name": "Desktop app",
+   "words": "desktop app, mac app, windows app, web app",
+   "w": 1440,
+   "h": 900,
+   "use": "screen"
+  },
+  {
+   "name": "Tablet screen",
+   "words": "tablet screen, tablet app, ipad screen, ipad app",
+   "w": 834,
+   "h": 1194,
+   "use": "screen"
+  },
+  {
+   "name": "Watch screen",
+   "words": "watch screen, watch face, watch app, smartwatch",
+   "w": 198,
+   "h": 242,
+   "use": "screen"
+  },
+  {
+   "name": "TV screen",
+   "words": "tv screen, tv app, kiosk screen",
+   "w": 1920,
+   "h": 1080,
+   "use": "screen"
+  },
+  {
+   "name": "Phone screens",
+   "words": "phone screens, mobile screens, app screens, app flow, user flow, onboarding flow",
+   "w": 390,
+   "h": 844,
+   "use": "screen",
+   "frames": 3
+  },
+  {
+   "name": "Email",
+   "words": "email, newsletter",
+   "w": 600,
+   "h": 0,
+   "use": "screen"
+  },
+  {
+   "name": "Style guide",
+   "words": "style guide, styleguide, ui kit, design system, component set",
+   "w": 1440,
+   "h": 0,
+   "use": "screen"
+  }
+ ]
+}

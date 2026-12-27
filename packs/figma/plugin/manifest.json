@@ -1,0 +1,15 @@
+{
+  "name": "Prose (local)",
+  "id": "prose-local-dev",
+  "api": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html",
+  "editorType": ["figma"],
+  "enablePrivatePluginApi": true,
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": ["none"],
+    "devAllowedDomains": ["ws://localhost:3877"],
+    "reasoning": "Talks only to the Prose agent on this computer."
+  }
+}

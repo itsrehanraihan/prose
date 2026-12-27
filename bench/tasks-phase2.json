@@ -1,0 +1,22 @@
+[
+ {
+  "id": "bookings",
+  "prompt": "Need a mobile screen, 390 wide, for my dog grooming booking app. Top shows 'Sunshine Paws Grooming'. Below that a full-width field labeled 'Choose Service' with options 'Full Groom', 'Bath and Brush', 'Nail Trim'. Then a 'Select Date' picker and a 'Select Time' dropdown. Bottom has a fixed button reading 'Book Now - $45'. Use 'Rex' as sample dog name and '3:30 PM' as selected time."
+ },
+ {
+  "id": "profile",
+  "prompt": "Quick Figma file for my freelance illustration portfolio mobile page, 390 wide. At the top a circular avatar placeholder. Below it the name 'Jordan Kline' and subtitle 'Freelance Illustrator'. Then a bio line: 'I make characters, icons and children book art.' Below that a three-column row of small thumbnails. At the bottom a wide button that says 'View Full Portfolio'. Use a price tag showing 'From $120 per piece'."
+ },
+ {
+  "id": "loyalty",
+  "prompt": "I need a loyalty card design for my plant shop, 360 wide. Title at top reads 'Green Thumb Rewards'. Subtitle says 'Earn stamps for every purchase'. Middle area has a 3x3 grid of empty circle placeholders for stamps. Below the grid, current points display showing '5 of 9 stamps collected'. Bottom section has a reward line: 'Next Reward: Free 4-inch Succulent'. Footer reads 'Show this card at checkout'."
+ },
+ {
+  "id": "pricing",
+  "prompt": "Design a website section, 1440 wide, for my resume writing service. Headline reads 'Professional Resume Packages'. Three pricing columns side by side. First column titled 'Basic' priced at '$95' with bullets 'One page resume' and 'Two revisions'. Second column titled 'Standard' at '$175' with 'Two page resume', 'Cover letter', 'Four revisions'. Third titled 'Premium' at '$300' with 'Unlimited pages', 'LinkedIn optimization', 'Unlimited revisions'. Each column has a button reading 'Get Started'."
+ },
+ {
+  "id": "workshops",
+  "prompt": "Make a website section, 1440 wide, for my pottery studio event page. Headline: 'Upcoming Workshops'. List three events vertically. First: 'Wheel Throwing 101' on 'March 12 at 10:00 AM' with price '$65' and spots remaining '4 spots left'. Second: 'Hand Building Techniques' on 'March 19 at 2:00 PM' price '$80' and '7 spots left'. Third: 'Raku Firing Day' on 'March 26 at 9:00 AM' price '$150' and '2 spots left'. Each row has a button saying 'Reserve Spot'."
+ }
+]

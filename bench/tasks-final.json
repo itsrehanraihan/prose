@@ -1,0 +1,214 @@
+[
+ {
+  "id": "gift-card",
+  "kind": "card",
+  "width": 340,
+  "mobile": true,
+  "prompt": "A gift card order card 340 wide: title 'Send a gift card', amounts '$25', '$50' and '$100' side by side with '$50' chosen, a field 'Their email', and a full-width 'Send gift' button.",
+  "texts": [
+   "Send a gift card",
+   "$25",
+   "$50",
+   "$100",
+   "Their email",
+   "Send gift"
+  ]
+ },
+ {
+  "id": "recipe-card",
+  "kind": "card",
+  "width": 360,
+  "mobile": true,
+  "prompt": "A recipe card 360 wide: a photo area on top, title 'Lemon lentil soup', '35 min' and 'Serves 4' side by side, text 'Bright, thick and ready before the rice is.' and a 'Save recipe' button.",
+  "texts": [
+   "Lemon lentil soup",
+   "35 min",
+   "Serves 4",
+   "Bright, thick and ready before the rice is.",
+   "Save recipe"
+  ]
+ },
+ {
+  "id": "invoice-card",
+  "kind": "card",
+  "width": 360,
+  "mobile": true,
+  "prompt": "An invoice card 360 wide: title 'Invoice 1042', status 'Due 14 March', rows with the amount on the right: 'Logo design' '$600.00', 'Two icons' '$80.00', then a total row 'Total' '$680.00' and a 'Pay now' button.",
+  "texts": [
+   "Invoice 1042",
+   "Due 14 March",
+   "Logo design",
+   "$600.00",
+   "Two icons",
+   "$80.00",
+   "Total",
+   "$680.00",
+   "Pay now"
+  ]
+ },
+ {
+  "id": "volume-card",
+  "kind": "card",
+  "width": 320,
+  "mobile": true,
+  "prompt": "A sound settings card 320 wide: title 'Sound', rows with the value on the right: 'Ringer' '70%', 'Alarm' '40%', 'Media' '55%', each with a bar under it that shows the level, and a 'Reset' link.",
+  "texts": [
+   "Sound",
+   "Ringer",
+   "70%",
+   "Alarm",
+   "40%",
+   "Media",
+   "55%",
+   "Reset"
+  ]
+ },
+ {
+  "id": "bus-times",
+  "kind": "screen",
+  "width": 390,
+  "mobile": true,
+  "prompt": "A mobile bus times screen 390 wide: title 'Harbour Street', text 'Stop B', and 4 departure rows, each with line number, destination and minutes: '12' 'Old Mill' '2 min', '7' 'Airport' '6 min', '12' 'Old Mill' '14 min', '31' 'City Park' '19 min', and a full-width 'Set an alert' button.",
+  "texts": [
+   "Harbour Street",
+   "Stop B",
+   "12",
+   "Old Mill",
+   "2 min",
+   "7",
+   "Airport",
+   "6 min",
+   "14 min",
+   "31",
+   "City Park",
+   "19 min",
+   "Set an alert"
+  ]
+ },
+ {
+  "id": "habit-week",
+  "kind": "screen",
+  "width": 390,
+  "mobile": true,
+  "prompt": "A mobile habit screen 390 wide: title 'Read 10 pages', a row of seven days 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun' with the first four done, text '4 day streak', a card with 'Best streak' '21 days', and a full-width 'Mark today' button.",
+  "texts": [
+   "Read 10 pages",
+   "Mon",
+   "Tue",
+   "Wed",
+   "Thu",
+   "Fri",
+   "Sat",
+   "Sun",
+   "4 day streak",
+   "Best streak",
+   "21 days",
+   "Mark today"
+  ]
+ },
+ {
+  "id": "profile",
+  "kind": "screen",
+  "width": 390,
+  "mobile": true,
+  "prompt": "A mobile profile screen 390 wide: avatar, name 'Ines Duarte', text 'Ceramic artist in Porto', three numbers side by side '128' 'Posts', '4.2k' 'Followers', '310' 'Following', a 'Follow' button, and a photo grid of six pictures in three columns.",
+  "texts": [
+   "Ines Duarte",
+   "Ceramic artist in Porto",
+   "128",
+   "Posts",
+   "4.2k",
+   "Followers",
+   "310",
+   "Following",
+   "Follow"
+  ]
+ },
+ {
+  "id": "parking",
+  "kind": "screen",
+  "width": 390,
+  "mobile": true,
+  "prompt": "A mobile parking screen 390 wide: title 'Park at Quay Lane', a field 'Number plate', time options '1 hour', '2 hours' and '4 hours' with '2 hours' chosen, a price row 'To pay' '$5.60', and a full-width 'Start parking' button.",
+  "texts": [
+   "Park at Quay Lane",
+   "Number plate",
+   "1 hour",
+   "2 hours",
+   "4 hours",
+   "To pay",
+   "$5.60",
+   "Start parking"
+  ]
+ },
+ {
+  "id": "dentist-hero",
+  "kind": "section",
+  "width": 1440,
+  "mobile": false,
+  "prompt": "A website hero section 1440 wide for a dentist: nav with logo text 'Alder Dental' and links 'Treatments', 'Prices', 'Contact', headline 'A calm hour at the dentist', subtitle 'Gentle care for nervous patients, with clear prices before we start.', buttons 'Book a visit' and 'See prices', and a photo area.",
+  "texts": [
+   "Alder Dental",
+   "Treatments",
+   "Prices",
+   "Contact",
+   "A calm hour at the dentist",
+   "Gentle care for nervous patients, with clear prices before we start.",
+   "Book a visit",
+   "See prices"
+  ]
+ },
+ {
+  "id": "faq-section",
+  "kind": "section",
+  "width": 1440,
+  "mobile": false,
+  "prompt": "A website questions section 1440 wide: heading 'Before you book' on the left, and on the right three questions with answers: 'Do I need a deposit?' 'No, you pay on the day.', 'Can I bring my dog?' 'Yes, on a lead.', 'What if it rains?' 'We move you to the next dry day.'",
+  "texts": [
+   "Before you book",
+   "Do I need a deposit?",
+   "No, you pay on the day.",
+   "Can I bring my dog?",
+   "Yes, on a lead.",
+   "What if it rains?",
+   "We move you to the next dry day."
+  ]
+ },
+ {
+  "id": "edit-price",
+  "kind": "edit",
+  "width": 340,
+  "mobile": true,
+  "prompt": "Change the price to '$18', change the button to 'Start free trial', and keep everything else.",
+  "texts": [
+   "Team",
+   "$18",
+   "per month",
+   "Start free trial"
+  ],
+  "absent": [
+   "$12",
+   "Choose Team"
+  ],
+  "start": "card \"Team plan\" w=340 gap=16\n  text \"Team\" style=heading\n  row \"Price\" gap=8\n    text \"$12\" style=title\n    text \"per month\" color=muted\n  button \"Choose Team\" w=fill"
+ },
+ {
+  "id": "edit-remove",
+  "kind": "edit",
+  "width": 360,
+  "mobile": true,
+  "prompt": "Remove the 'Fax' row, add a row 'Mobile' with the value '555 0199' under 'Office', and keep everything else.",
+  "texts": [
+   "Contact",
+   "Office",
+   "555 0142",
+   "Mobile",
+   "555 0199",
+   "Call now"
+  ],
+  "absent": [
+   "Fax"
+  ],
+  "start": "card \"Contact\" w=360 gap=16\n  text \"Contact\" style=heading\n  row \"Office row\" w=fill justify=between\n    text \"Office\"\n    text \"555 0142\" color=muted\n  row \"Fax row\" w=fill justify=between\n    text \"Fax\"\n    text \"555 0143\" color=muted\n  button \"Call now\" w=fill"
+ }
+]

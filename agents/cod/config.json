@@ -1,0 +1,57 @@
+{
+ "about": "Turns a finished page from Dez into a website, writes small programs, and tests both.",
+ "rules": "",
+ "questions": true,
+ "rounds": 4,
+ "checksOff": [],
+ "modes": [
+  {
+   "id": "build",
+   "name": "Build",
+   "job": "program",
+   "hint": "A function that says if a restaurant is open, from its opening hours. It can close after midnight",
+   "examples": [
+    "A page with a tip calculator that works on a phone",
+    "A function that turns a CSV file into a list of objects",
+    "A search box that waits until I stop typing"
+   ]
+  },
+  {
+   "id": "debug",
+   "name": "Debug",
+   "job": "program",
+   "direct": true,
+   "hint": "What goes wrong, and what should happen instead?",
+   "examples": [
+    "The total is wrong when the basket holds more than one item",
+    "The menu does not close when I press Escape",
+    "Dates show one day too early"
+   ],
+   "before": "Find the cause of this fault and repair it. Keep everything else as it is. The fault: "
+  },
+  {
+   "id": "refactor",
+   "name": "Refactor",
+   "job": "program",
+   "direct": true,
+   "hint": "Which part should become simpler?",
+   "examples": [
+    "Split the longest file into smaller ones",
+    "Remove code that is there twice",
+    "Give functions and variables clearer names"
+   ],
+   "before": "Make this code simpler and easier to read. What it does must stay exactly the same, and names that other files use stay. The wish: "
+  },
+  {
+   "id": "learn",
+   "name": "Learn",
+   "job": "ask",
+   "hint": "How does the sign in work here?",
+   "examples": [
+    "Explain what this project does, and where to start reading",
+    "Which part is most likely to break, and why?",
+    "What is the difference between let and const?"
+   ]
+  }
+ ]
+}

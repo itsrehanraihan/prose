@@ -1,0 +1,22 @@
+[
+ {
+  "id": "launch",
+  "prompt": "Mobile sign-up screen for my pet boarding app, 390 wide. Logo at top, then a headline that reads 'Give Your Pet the Best Stay'. Below that a form field for 'Your Name', one for 'Your Email', one for 'Your Phone'. Below the form a big button that says 'Create Account'. At the very bottom a small line that says 'Already a member? Sign In'. Keep it clean and simple."
+ },
+ {
+  "id": "listing",
+  "prompt": "Website section for my lawn care company, 1440 wide. Left side has a headline that reads 'Weekend Lawn Care, Done Right' and a subheading that says 'Serving Portland homeowners since 2019'. Below that two buttons side by side, one that says 'Book a Visit' and one that says 'See Our Work'. Right side should have space for a photo placeholder. Add a row of three small icons at the bottom with labels 'Mowing', 'Trimming', 'Edging'."
+ },
+ {
+  "id": "order",
+  "prompt": "Mobile order confirmation screen for my custom t-shirt shop, 390 wide. At the top a checkmark icon. Below it text that says 'Order Confirmed!' then 'Order #4421'. Below that a summary card listing 'Rust Logo Tee' at '$28.00', 'Medium' and 'Quantity: 2' with a subtotal of '$56.00'. Below the card show 'Estimated Delivery: March 14' and a button that says 'Track My Order'. Very bottom needs a link that says 'Back to Home'."
+ },
+ {
+  "id": "badge",
+  "prompt": "Loyalty card for my yoga studio, 360 wide. Top should have the studio name 'Still Point Yoga' and a small lotus icon. Below that text that reads 'Your class card' and 'Valid through April 2025'. Middle section has a 5x2 grid of empty circle placeholders for stamps. Below the grid a line that says 'Free class at 5 stamps!'. Bottom needs the member name field showing 'Sarah K.' and a card number that reads 'SP-2024-0873'."
+ },
+ {
+  "id": "menu",
+  "prompt": "Website section for my mobile car detailing business, 1440 wide. Left column has a headline that says 'Premium Car Detailing' and a subheading that reads 'We come to you, anywhere in Austin'. Below that a pricing list with three rows: 'Basic Wash — $65', 'Full Interior — $120', 'Complete Package — $200'. Right side needs space for a before-and-after image placeholder. Bottom of the section needs a button that says 'Schedule Now'."
+ }
+]
