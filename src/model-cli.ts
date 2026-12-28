@@ -8,12 +8,12 @@ import { localModel } from './models/openai.ts';
 import { PROVIDERS, checkModel, checked, forget, publicChoice, saveChoice, savedChoice } from './models/provider.ts';
 import { rows, summary } from './models/usage.ts';
 
-const { values: o } = parseArgs({ options: { provider: { type: 'string' }, model: { type: 'string' }, url: { type: 'string' }, list: { type: 'boolean' }, log: { type: 'boolean' }, reset: { type: 'boolean' } } });
+const { values: o } = parseArgs({ options: { provider: { type: 'string' }, model: { type: 'string' }, url: { type: 'string' }, list: { type: 'boolean' }, context: { type: 'string' }, log: { type: 'boolean' }, reset: { type: 'boolean' } } });
 const show = () => { const c = publicChoice(localModel); console.log(`Model: ${c.model} (${PROVIDERS.find((x) => x.id === c.provider)?.name ?? c.provider})\nAddress: ${c.baseUrl}${c.cloud ? '\nYour words leave this Mac for this provider.' : ''}${c.hasKey ? '\nA key is saved.' : ''}`); };
 try {
   if (o.reset) { forget(); console.log('Back to the local model. Start the program again to use it.'); }
   else if (o.provider || o.model || o.url) {
-    const before = savedChoice(), c = checked({ provider: o.provider ?? before?.provider ?? 'custom', baseUrl: o.url ?? (o.provider && o.provider !== before?.provider ? undefined : before?.baseUrl), model: o.model ?? before?.model, apiKey: process.env.PROSE_API_KEY, logging: before?.logging }, before);
+    const before = savedChoice(), c = checked({ provider: o.provider ?? before?.provider ?? 'custom', baseUrl: o.url ?? (o.provider && o.provider !== before?.provider ? undefined : before?.baseUrl), model: o.model ?? before?.model, apiKey: process.env.PROSE_API_KEY, logging: before?.logging, context: o.context ?? before?.context }, before);
     const r = await checkModel(c); if (!r.ok) throw new Error(r.message);
     if (r.models.length && !r.models.includes(c.model)) throw new Error(`No model called "${c.model}". Some that exist: ${r.models.slice(0, 8).join(', ')}`);
     saveChoice(c); console.log(`Saved. ${c.model} at ${c.baseUrl}. Programs that are running keep their old model until they start again.`);

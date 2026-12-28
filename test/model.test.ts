@@ -83,3 +83,33 @@ test('the window: choose a provider, the key never comes back, a bad key or a bu
     assert.equal((await post({ do: 'reset' })).status, 200); assert.equal(existsSync(process.env.PROSE_MODEL_FILE!), false); assert.equal(localModel.apiKey, undefined);
   } finally { await app.close?.(); switchTo({ baseUrl: 'http://127.0.0.1:9/v1', model: 'x' }); }
 });
+
+test('a request that is too big is made smaller: old steps first, then the middle of big files, and the task stays', async () => {
+  const { fit, tokens, shorten } = await import('../src/models/compact.ts');
+  const big = Array.from({ length: 400 }, (_, i) => `line ${i} of a long file with some words`).join('\n');
+  const m: any[] = [{ role: 'system', content: 'RULES' }, { role: 'user', content: 'THE TASK' }, { role: 'assistant', content: 'a'.repeat(6000) }, { role: 'user', content: 'fix this' }, { role: 'assistant', content: 'b'.repeat(6000) }, { role: 'user', content: `Now the last one\n=== big.js\n${big}\n=== small.js\nconst x = 1;` }];
+  assert.equal(fit(m, 100_000).messages, m, 'what fits is not touched');
+  const a = fit(m, tokens(m) - 1500); assert.ok(a.steps[0].includes('earlier messages')); assert.equal(a.messages[0].content, 'RULES'); assert.equal(a.messages[1].content, 'THE TASK'); assert.ok(a.messages.at(-1)!.content.includes('Now the last one'));
+  assert.deepEqual(a.messages.map((x: any) => x.role).slice(0, 3), ['system', 'user', 'assistant'], 'turns still take turns');
+  const b = fit(m, 900); assert.ok(b.steps.includes('long files')); assert.ok(b.after < b.before); const last = b.messages.at(-1)!.content as string;
+  assert.ok(last.includes('left out to fit the window') && last.includes('=== small.js\nconst x = 1;') && last.includes('line 0 of'), 'start and end stay, the small file is whole');
+  assert.ok(shorten('x'.repeat(5000), 1000).length < 1300);
+});
+
+test('chat makes a too big request smaller before it is sent, and says so in the log without keeping words', async () => {
+  const { rows, clearLog } = await import('../src/models/usage.ts'); clearLog();
+  let sent = 0; const sink = createServer((q, r) => { let s = ''; q.on('data', (d) => (s += d)); q.on('end', () => { sent = JSON.parse(s).messages.reduce((n: number, x: any) => n + x.content.length, 0); r.writeHead(200, { 'content-type': 'text/event-stream' }); r.write('data: {"choices":[{"delta":{"content":"ok"},"finish_reason":"stop"}],"usage":{"prompt_tokens":5,"completion_tokens":1}}\n\ndata: [DONE]\n\n'); r.end(); }); });
+  await new Promise<void>((ok) => sink.listen(0, '127.0.0.1', ok)); const cfg = { baseUrl: `http://127.0.0.1:${(sink.address() as any).port}/v1`, model: 'm', context: 4096 };
+  const file = Array.from({ length: 300 }, (_, i) => `row ${i} ${'z'.repeat(40)}`).join('\n');
+  try { await chat([{ role: 'system', content: 'S' }, { role: 'user', content: `task\n=== f.js\n${file}` }], { config: cfg, maxTokens: 500 }); } finally { sink.close(); }
+  assert.ok(sent < 4096 * 3.2, `the model got ${sent} letters`); const r = rows(); assert.equal(r.length, 1); assert.ok(r[0].saved! > 0 && r[0].used! > 0 && !JSON.stringify(r[0]).includes('zzzz'));
+});
+
+test('the window of the model is a choice too, and a chat remembers old exchanges in short', async () => {
+  assert.equal(checked({ provider: 'local', model: 'm', context: '32768' }).context, 32768);
+  assert.throws(() => checked({ provider: 'local', model: 'm', context: 100 }), /whole number/);
+  const { earlier } = await import('../src/answer.ts');
+  const said = Array.from({ length: 6 }, (_, i) => ({ request: `Question ${i}`, text: `Answer ${i} is short. And then a long second sentence ${'x'.repeat(500)}` }));
+  const e = earlier(said); assert.ok(e.includes('Question 0') && e.includes('Question 3') && !e.includes('Question 4') && !e.includes('second sentence'), 'the last two stay whole elsewhere, older ones are one line');
+  assert.equal(earlier(said.slice(0, 2)), '');
+});

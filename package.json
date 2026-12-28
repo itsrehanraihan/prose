@@ -1,6 +1,6 @@
 {
   "name": "prose",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "description": "Design and code agents that run on your own local model: Figma designs, small programs with tests, and websites",
   "type": "module",
